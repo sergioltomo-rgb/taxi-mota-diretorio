@@ -696,10 +696,11 @@
           });
         }
 
-        if (parsed.length > 0) {
+        console.log("CSV LINHAS:", rows.length, "PARSED:", parsed.length);if (parsed.length > 0) {
           applyDriversList(parsed, "Planilha sincronizada");
         }
-      } catch (_) {
+      } } catch (err) {
+        console.error("ERRO AO CARREGAR CSV:", err);
         // Mantém os registos já carregados sem mostrar erro bloqueante
       }
     }
