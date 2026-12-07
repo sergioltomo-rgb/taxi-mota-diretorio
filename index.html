@@ -354,6 +354,45 @@
     const SHEET_NAME = "Base - Taxi Motas";
     const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ0vgKjz_hzER1ggSz--ZXI6yo5FggxMS7T-tYH1OTZHuFF4BxvtaDEsXT-dzazfmJkillDfRI7NESm/pub?gid=0&single=true&output=csv";
 
+    const FALLBACK_DRIVERS = [
+      {
+        id: "MT-001",
+        nome: "Sérgio Luís",
+        zona: "Bairro Cimento",
+        mota: "Lifan D",
+        matricula: "",
+        telefone: "",
+        estado: "Disponível",
+        disponibilidade: "Disponível",
+        foto: "",
+        linkWhatsapp: ""
+      },
+      {
+        id: "MT-002",
+        nome: "Joãozinho Lucas",
+        zona: "Produção",
+        mota: "Lifan D",
+        matricula: "",
+        telefone: "",
+        estado: "Disponível",
+        disponibilidade: "Disponível",
+        foto: "",
+        linkWhatsapp: ""
+      },
+      {
+        id: "MT-003",
+        nome: "Bernardo Dudu",
+        zona: "Maboane",
+        mota: "Lifan D",
+        matricula: "",
+        telefone: "",
+        estado: "Disponível",
+        disponibilidade: "Disponível",
+        foto: "",
+        linkWhatsapp: ""
+      }
+    ];
+
     const searchInput = document.getElementById("searchInput");
     const zoneSelect = document.getElementById("zoneSelect");
     const cardsGrid = document.getElementById("cardsGrid");
@@ -602,21 +641,30 @@
         .replace(/"/g, "&quot;");
     }
 
+    function applyDriversList(list, sourceLabel) {
+      drivers = list;
+      populateZones(drivers);
+      renderCards();
+      updatedAt.textContent = `${sourceLabel} · ${new Date().toLocaleTimeString("pt-PT", {
+        hour: "2-digit",
+        minute: "2-digit"
+      })}`;
+    }
+
     async function loadData() {
-      statusText.textContent = "A carregar registos...";
+      applyDriversList(FALLBACK_DRIVERS, "Base local");
+
       const url = `${CSV_URL}&t=${Date.now()}`;
-
       try {
-        const res = await fetch(url);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) return;
         const csvText = await res.text();
-        const rows = parseCSV(csvText);
-
-        if (rows.length < 2) {
-          drivers = [];
-          renderCards();
+        if (!csvText || csvText.trim().startsWith("<!DOCTYPE html") || csvText.trim().startsWith("<html")) {
           return;
         }
+
+        const rows = parseCSV(csvText);
+        if (rows.length < 2) return;
 
         const headers = rows[0].map((h) => normalizeKey(h));
         const parsed = [];
@@ -648,20 +696,11 @@
           });
         }
 
-        drivers = parsed;
-        populateZones(drivers);
-        renderCards();
-        updatedAt.textContent = `Atualizado às ${new Date().toLocaleTimeString("pt-PT", {
-          hour: "2-digit",
-          minute: "2-digit"
-        })}`;
-      } catch (err) {
-        statusText.textContent = "Erro ao carregar dados";
-        cardsGrid.innerHTML = `
-          <div class="error-state">
-            Não foi possível carregar a folha <strong>${escapeHtml(SHEET_NAME)}</strong>. Verifique a publicação da planilha.
-          </div>
-        `;
+        if (parsed.length > 0) {
+          applyDriversList(parsed, "Planilha sincronizada");
+        }
+      } catch (_) {
+        // Mantém os registos já carregados sem mostrar erro bloqueante
       }
     }
 
@@ -671,4 +710,5 @@
     loadData();
   </script>
 </body>
-</html>       
+</html>
+      
