@@ -76,7 +76,9 @@
         const waUrl = buildWhatsAppUrl(d);        const waBtn = document.createElement("a");        waBtn.className = "btn-whatsapp" + (waUrl ? "" : " btn-disabled");        waBtn.textContent = "WhatsApp";        if (waUrl) {          waBtn.href = waUrl;          waBtn.target = "_blank";          waBtn.rel = "noopener noreferrer";        }
         card.appendChild(top);        card.appendChild(details);        card.appendChild(waBtn);        cardsGrid.appendChild(card);      });    }
     function escapeHtml(value) {      return String(value)        .replace(/&/g, "&amp;")        .replace(/</g, "&lt;")        .replace(/>/g, "&gt;")        .replace(/"/g, "&quot;");    }
-    async function loadData() {      statusText.textContent = "A carregar registos...";      try {        const res = await fetch(`${CSV_URL}&t=${Date.now()}`);        if (!res.ok) throw new Error(`HTTP ${res.status}`);        const csvText = await res.text();        const rows = parseCSV(csvText);
+    async function loadData() {      statusText.textContent = "A carregar registos...";      const directUrl = `${CSV_URL}&t=${Date.now()}`;      const fallbackUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(directUrl)}`;
+      try {        let csvText = "";        try {          const res = await fetch(directUrl);          if (!res.ok) throw new Error(`HTTP ${res.status}`);          csvText = await res.text();        } catch (_) {          const proxyRes = await fetch(fallbackUrl);          if (!proxyRes.ok) throw new Error(`Proxy HTTP ${proxyRes.status}`);          csvText = await proxyRes.text();        }
+        const rows = parseCSV(csvText);
         if (rows.length < 2) {          drivers = [];          renderCards();          return;        }
         const headers = rows[0].map((h) => normalizeKey(h));        const parsed = [];
         for (let i = 1; i < rows.length; i++) {          const r = rows[i];          if (r.every((cell) => !cell)) continue;
