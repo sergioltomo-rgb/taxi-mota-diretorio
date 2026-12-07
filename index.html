@@ -1,1 +1,648 @@
-[https://docs.google.com/spreadsheets/d/e/2PACX-1vQ0vgKjz_hzER1ggSz--ZXI6yo5FggxMS7T-tYH1OTZHuFF4BxvtaDEsXT-dzazfmJkillDfRI7NESm/pub?gid=0&single=true&output=csv](https://docs.google.com/spreadsheets/d/e/2PACX-1vQ0vgKjz_hzER1ggSz--ZXI6yo5FggxMS7T-tYH1OTZHuFF4BxvtaDEsXT-dzazfmJkillDfRI7NESm/pub?gid=0&single=true&output=csv)	
+[=csv](https://docs.google.com/spreadsheets/d/e/2PACX-1vQ0vgKjz_hzER1ggSz--ZXI6yo5FggxMS7T-tYH1OTZHuFF4BxvtaDEsXT-dzazfmJkillDfRI7NESm/pub?gid=0&single=true&output=csv)	
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diretório Táxi-Mota</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --primary: #14532d;
+      --whatsapp: #16a34a;
+      --whatsapp-hover: #15803d;
+      --border: #e5e7eb;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --busy-bg: #fef3c7;
+      --busy-text: #92400e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #14532d, #166534);
+      color: #ffffff;
+      padding: 20px 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+
+    header p {
+      font-size: 0.92rem;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    .header-actions a {
+      display: inline-block;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 7px 12px;
+      border-radius: 8px;
+      transition: background 0.2s ease;
+    }
+
+    .header-actions a:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    main {
+      max-width: 1040px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+    }
+
+    .controls {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 12px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid #166534;
+      outline-offset: 1px;
+      border-color: #166534;
+    }
+
+    .status-bar {
+      margin: 12px 2px 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .driver-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .avatar-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid #dcfce7;
+      background: #14532d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .driver-name {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badge-ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .badge-busy {
+      background: var(--busy-bg);
+      color: var(--busy-text);
+    }
+
+    .details {
+      font-size: 0.92rem;
+      color: #374151;
+      display: grid;
+      gap: 5px;
+    }
+
+    .details span.label {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .btn-whatsapp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--whatsapp);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: 8px;
+      transition: background 0.2s ease;
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-hover);
+    }
+
+    .btn-disabled {
+      background: #9ca3af;
+      pointer-events: none;
+    }
+
+    .empty-state, .error-state {
+      grid-column: 1 / -1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 420px;
+      width: 100%;
+      background: #111827;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .lightbox-content img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto 10px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(17, 24, 39, 0.85);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 640px) {
+      .controls {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>Diretório Táxi-Mota</h1>
+        <p>Contacte motoristas disponíveis por zona e solicite viagem via WhatsApp</p>
+      </div>
+      <div class="header-actions">
+        <a id="sheetLink" href="https://docs.google.com/spreadsheets/d/1Ve6pWfKuOFKz1dP3rQD410am0PZuFVWk_8uCbDb-6s/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">
+          Fonte de dados
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="Filtros de pesquisa">
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Pesquisar por nome, zona, mota ou matrícula"
+        autocomplete="off"
+      />
+      <select id="zoneSelect" aria-label="Filtrar por zona">
+        <option value="">Todas as zonas</option>
+      </select>
+    </section>
+
+    <div class="status-bar">
+      <span id="statusText">A carregar registos...</span>
+      <span id="updatedAt"></span>
+    </div>
+
+    <section id="cardsGrid" class="grid" aria-live="polite"></section>
+  </main>
+
+  <div id="photoLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Ampliar foto do motorista">
+    <div class="lightbox-content">
+      <button type="button" id="closeLightbox" class="lightbox-close" aria-label="Fechar">×</button>
+      <img id="lightboxImg" src="" alt="" />
+      <div id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    const SHEET_NAME = "Base - Taxi Motas";
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ0vgKjz_hzER1ggSz--ZXI6yo5FggxMS7T-tYH1OTZHuFF4BxvtaDEsXT-dzazfmJkillDfRI7NESm/pub?gid=0&single=true&output=csv";
+
+    const searchInput = document.getElementById("searchInput");
+    const zoneSelect = document.getElementById("zoneSelect");
+    const cardsGrid = document.getElementById("cardsGrid");
+    const statusText = document.getElementById("statusText");
+    const updatedAt = document.getElementById("updatedAt");
+    const lightbox = document.getElementById("photoLightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const closeLightbox = document.getElementById("closeLightbox");
+
+    let drivers = [];
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        const next = text[i + 1];
+
+        if (inQuotes) {
+          if (char === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (char === '"') {
+            inQuotes = false;
+          } else {
+            field += char;
+          }
+        } else {
+          if (char === '"') {
+            inQuotes = true;
+          } else if (char === ",") {
+            row.push(field.trim());
+            field = "";
+          } else if (char === "\r" && next === "\n") {
+            row.push(field.trim());
+            rows.push(row);
+            row = [];
+            field = "";
+            i++;
+          } else if (char === "\n" || char === "\r") {
+            row.push(field.trim());
+            rows.push(row);
+            row = [];
+            field = "";
+          } else {
+            field += char;
+          }
+        }
+      }
+
+      if (field.length > 0 || row.length > 0) {
+        row.push(field.trim());
+        rows.push(row);
+      }
+
+      return rows;
+    }
+
+    function normalizeKey(str) {
+      return (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]/g, "");
+    }
+
+    function getInitials(name) {
+      const parts = (name || "").trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return "TM";
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function buildPhotoSrc(photoValue) {
+      const val = (photoValue || "").trim();
+      if (!val) return "";
+      if (/^https?:\/\//i.test(val)) return val;
+      return val.replace(/^\.?\//, "");
+    }
+
+    function buildWhatsAppUrl(driver) {
+      const directLink = (driver.linkWhatsapp || "").trim();
+      if (/^https?:\/\/(wa\.me|api\.whatsapp\.com|chat\.whatsapp\.com)\//i.test(directLink)) {
+        return directLink;
+      }
+      const digits = (driver.telefone || "").replace(/\D/g, "");
+      if (!digits) return "";
+      const fullNumber = digits.startsWith("258") ? digits : `258${digits}`;
+      const msg = encodeURIComponent(`Olá ${driver.nome}, vi o seu contacto no Diretório Táxi-Mota e preciso de uma viagem.`);
+      return `https://wa.me/${fullNumber}?text=${msg}`;
+    }
+
+    function openPhotoModal(src, name) {
+      if (!src) return;
+      lightboxImg.src = src;
+      lightboxImg.alt = `Foto de ${name}`;
+      lightboxCaption.textContent = name;
+      lightbox.classList.add("open");
+    }
+
+    function hidePhotoModal() {
+      lightbox.classList.remove("open");
+      lightboxImg.src = "";
+    }
+
+    closeLightbox.addEventListener("click", hidePhotoModal);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) hidePhotoModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") hidePhotoModal();
+    });
+
+    function populateZones(list) {
+      const current = zoneSelect.value;
+      const zones = [...new Set(list.map((d) => d.zona).filter(Boolean))].sort((a, b) =>
+        a.localeCompare(b, "pt")
+      );
+
+      zoneSelect.innerHTML = '<option value="">Todas as zonas</option>';
+      zones.forEach((zone) => {
+        const opt = document.createElement("option");
+        opt.value = zone;
+        opt.textContent = zone;
+        zoneSelect.appendChild(opt);
+      });
+
+      if (zones.includes(current)) {
+        zoneSelect.value = current;
+      }
+    }
+
+    function renderCards() {
+      const query = normalizeKey(searchInput.value);
+      const selectedZone = zoneSelect.value;
+
+      const filtered = drivers.filter((d) => {
+        const matchesZone = !selectedZone || d.zona === selectedZone;
+        if (!matchesZone) return false;
+        if (!query) return true;
+
+        const haystack = normalizeKey(
+          `${d.nome} ${d.zona} ${d.mota} ${d.matricula} ${d.telefone}`
+        );
+        return haystack.includes(query);
+      });
+
+      statusText.textContent = `Carregados ${filtered.length} registo(s) da folha ${SHEET_NAME}`;
+
+      if (filtered.length === 0) {
+        cardsGrid.innerHTML = `
+          <div class="empty-state">
+            Nenhum motorista encontrado com os filtros atuais.
+          </div>
+        `;
+        return;
+      }
+
+      cardsGrid.innerHTML = "";
+
+      filtered.forEach((d) => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const isAvailable = normalizeKey(d.estado || d.disponibilidade).includes("dispon");
+        const badgeClass = isAvailable ? "badge-ok" : "badge-busy";
+        const badgeLabel = d.estado || d.disponibilidade || (isAvailable ? "Disponível" : "Ocupado");
+
+        const top = document.createElement("div");
+        top.className = "card-top";
+
+        const identity = document.createElement("div");
+        identity.className = "driver-identity";
+
+        const avatarWrap = document.createElement("div");
+        avatarWrap.className = "avatar-wrap";
+        const initials = getInitials(d.nome);
+        avatarWrap.textContent = initials;
+
+        const photoSrc = buildPhotoSrc(d.foto);
+        if (photoSrc) {
+          const img = document.createElement("img");
+          img.src = photoSrc;
+          img.alt = d.nome || "Motorista";
+          img.loading = "lazy";
+          img.addEventListener("load", () => {
+            avatarWrap.textContent = "";
+            avatarWrap.appendChild(img);
+            avatarWrap.title = "Clique para ampliar";
+            avatarWrap.addEventListener("click", () => openPhotoModal(photoSrc, d.nome));
+          });
+          img.addEventListener("error", () => {
+            avatarWrap.textContent = initials;
+          });
+        }
+
+        const nameEl = document.createElement("div");
+        nameEl.className = "driver-name";
+        nameEl.textContent = d.nome || "Sem nome";
+
+        identity.appendChild(avatarWrap);
+        identity.appendChild(nameEl);
+
+        const badge = document.createElement("span");
+        badge.className = `badge ${badgeClass}`;
+        badge.textContent = badgeLabel;
+
+        top.appendChild(identity);
+        top.appendChild(badge);
+
+        const details = document.createElement("div");
+        details.className = "details";
+        details.innerHTML = `
+          <div><span class="label">Zona:</span> ${escapeHtml(d.zona || "—")}</div>
+          <div><span class="label">Mota:</span> ${escapeHtml(d.mota || "—")}</div>
+          <div><span class="label">Matrícula:</span> ${escapeHtml(d.matricula || "—")}</div>
+          <div><span class="label">Telefone:</span> ${escapeHtml(d.telefone || "—")}</div>
+        `;
+
+        const waUrl = buildWhatsAppUrl(d);
+        const waBtn = document.createElement("a");
+        waBtn.className = "btn-whatsapp" + (waUrl ? "" : " btn-disabled");
+        waBtn.textContent = "WhatsApp";
+        if (waUrl) {
+          waBtn.href = waUrl;
+          waBtn.target = "_blank";
+          waBtn.rel = "noopener noreferrer";
+        }
+
+        card.appendChild(top);
+        card.appendChild(details);
+        card.appendChild(waBtn);
+        cardsGrid.appendChild(card);
+      });
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function loadData() {
+      statusText.textContent = "A carregar registos...";
+      const url = `${CSV_URL}&t=${Date.now()}`;
+
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const csvText = await res.text();
+        const rows = parseCSV(csvText);
+
+        if (rows.length < 2) {
+          drivers = [];
+          renderCards();
+          return;
+        }
+
+        const headers = rows[0].map((h) => normalizeKey(h));
+        const parsed = [];
+
+        for (let i = 1; i < rows.length; i++) {
+          const r = rows[i];
+          if (r.every((cell) => !cell)) continue;
+
+          const item = {};
+          headers.forEach((key, idx) => {
+            item[key] = (r[idx] || "").trim();
+          });
+
+          const activeVal = normalizeKey(item.ativo || "sim");
+          if (activeVal === "nao" || activeVal === "no" || activeVal === "false" || activeVal === "0") {
+            continue;
+          }
+
+          parsed.push({
+            nome: item.nome || item.motorista || "",
+            zona: item.zona || item.bairro || "",
+            mota: item.mota || item.moto || item.modelo || "",
+            matricula: item.matricula || "",
+            telefone: item.telefone || item.contacto || item.whatsapp || item.celular || "",
+            estado: item.estado || item.status || "",
+            disponibilidade: item.disponibilidade || "",
+            foto: item.foto || item.imagem || item.photo || "",
+            linkWhatsapp: item.link
